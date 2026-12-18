@@ -417,7 +417,6 @@ const dueKey = a => {
   if (["Outstanding Faculty ANAK Award", "Denning Faculty Award for Global Engagement", "Lettie Pate Whitehead Evans Equity Award"].includes(a.name)) return "tba";
   return { "ACM Senior Member": "acm-senior", "ACM Distinguished Member": "acm-dist", "ACM Fellow": "acm-fellow" }[a.name] || null;
 };
-const NOT_IN_CALL = new Set(["Outstanding Achievement in Early Career Research", "Outstanding Faculty Research Author Award", "Education Partnership Award"]);
 const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
 const fmt = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const resolveDate = g => {
@@ -432,7 +431,7 @@ const resolveDate = g => {
 };
 const dueOf = a => {
   const k = dueKey(a);
-  if (!k) return NOT_IN_CALL.has(a.name) ? { text: "Not in the 2027 call", est: true } : null;
+  if (!k) return null;
   const g = DEADLINES.find(x => x.key === k);
   const dt = resolveDate(g);
   return { key: k, text: dt ? fmt(dt) + (g.annual ? " (annual)" : "") : (g.text === "TBA" ? "TBA" : g.text + " (expected)"), est: !!g.est };
