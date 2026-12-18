@@ -150,18 +150,6 @@ section.cat[hidden] { display: none; }
 .empty { text-align: center; color: var(--muted); padding: 60px 0; font-size: 15px; }
 .empty[hidden] { display: none; }
 
-.sources { border-top: 1px solid var(--line); background: var(--surface); }
-.sources .wrap { padding-block: 36px 48px; display: grid; gap: 14px; }
-.sources h2 { font-size: 24px; font-weight: 600; }
-.sources-lede { margin: 0; color: var(--muted); max-width: 70ch; }
-.src-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.src-list li { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 6px; background: var(--bg); min-width: 0; }
-.src-list .src-n { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--gold-ink); line-height: 1; font-variant-numeric: tabular-nums; }
-.src-list .src-n small { font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 6px; }
-.src-list a { font-weight: 600; text-decoration: none; }
-.src-list a:hover { text-decoration: underline; }
-.src-list p { margin: 0; font-size: 13px; color: var(--muted); }
-.sources-note { margin: 0; font-size: 13px; color: var(--muted); max-width: 80ch; }
 .meta a.src { color: var(--accent); text-decoration: none; }
 .meta a.src:hover { text-decoration: underline; }
 
@@ -215,14 +203,6 @@ section.cat[hidden] { display: none; }
 
 <main><div class="wrap" id="main"></div><p class="empty" id="empty" hidden>No awards match these filters.</p></main>
 
-<section class="sources" id="sources" aria-labelledby="sources-h">
-  <div class="wrap">
-    <h2 id="sources-h">Sources</h2>
-    <p class="sources-lede">Where the awards and recipient names on this page come from. Each card also names its source.</p>
-    <ol class="src-list" id="srcList"></ol>
-    <p class="sources-note">Some eligibility windows on the Provost page appear outdated. Confirm current criteria and deadlines on each award's website before nominating. Last updated December 17, 2026.</p>
-  </div>
-</section>
 
 <script>
 const CATS = [
@@ -528,25 +508,6 @@ CATS.forEach(c => {
     </section>`);
 });
 
-// Sources summary
-const nProv = AWARDS.filter(a => srcOf(a) === "provost").length;
-const nCoc = AWARDS.filter(a => srcOf(a) === "coc").length;
-const nFshl = AWARDS.filter(a => srcOf(a) === "fshl").length;
-const nCocWinners = AWARDS.filter(a => winnerSrcOf(a) === "coc").length;
-const nFshlWinners = AWARDS.filter(a => winnerSrcOf(a) === "fshl").length;
-document.getElementById("srcList").innerHTML = `
-  <li><span class="src-n">${nProv}<small>of ${AWARDS.length} awards</small></span>
-    <a href="${SOURCES.provost.url}" target="_blank" rel="noopener">${esc(SOURCES.provost.label)}</a>
-    <p>The base list: every award in the Provost's faculty awards table, with eligibility, venue, nomination packet and sponsor. Where a College of Computing award has since been renamed, the card uses the current name and notes the Provost listing.</p></li>
-  <li><span class="src-n">${nCoc}<small>added awards</small></span>
-    <a href="${SOURCES.coc.url}" target="_blank" rel="noopener">${esc(SOURCES.coc.label)}</a>
-    <p>College awards not on the Provost page, plus current award names, eligibility, the nomination form and deadline, and recent recipients (2020–2025) for ${nCocWinners} College of Computing awards.</p></li>
-  <li><span class="src-n">${nFshl}<small>added awards</small></span>
-    <a href="${SOURCES.fshl.url}" target="_blank" rel="noopener">${esc(SOURCES.fshl.label)}</a>
-    <p>Institute awards on the current Honors Luncheon list that the Provost page omits, plus 2026 recipients for ${nFshlWinners} Institute-level awards, taken from the April 24, 2026 luncheon program.</p></li>
-  <li><span class="src-n">${AWARDS.filter(a => srcOf(a) === "deck").length}<small>added awards</small></span>
-    <a href="${SOURCES.deck.url}" target="_blank" rel="noopener">${esc(SOURCES.deck.label)}</a>
-    <p>2026–27 deadlines and direct apply links for ${applyCount} awards, and the three ACM member grades (GT login required).</p></li>`;
 
 
 // Filtering
