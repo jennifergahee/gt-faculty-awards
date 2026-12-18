@@ -169,6 +169,40 @@ section.cat[hidden] { display: none; }
   .meta div { grid-template-columns: 1fr; gap: 2px; }
   .mast .wrap { padding-block: 30px 26px; }
 }
+.mast .committee { margin: 0; font-size: 14px; opacity: .85; }
+
+/* Intro: ask + deadline timeline */
+.intro { background: var(--surface); border-bottom: 1px solid var(--line); }
+.intro .wrap { padding-block: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.intro h2 { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+.ask-lede { margin: 0 0 6px; color: var(--muted); }
+.ask-list { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.ask-list ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; }
+.res { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
+.res a { font-weight: 600; }
+.dl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.dl-list button {
+  width: 100%; display: grid; grid-template-columns: 116px 1fr auto; gap: 10px; align-items: baseline;
+  text-align: left; font: inherit; font-size: 14px; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer;
+}
+.dl-list button:hover { border-color: var(--gold); }
+.dl-list button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.dl-list button[aria-pressed="true"] { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+.dl-date { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gold-ink); }
+.dl-n { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.dl-list .est .dl-date { color: var(--muted); font-weight: 600; }
+.dl-list .past { opacity: .55; }
+.dl-list .past .dl-date::after { content: " · passed"; font-weight: 500; font-size: 12px; }
+.dl-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.meta .due { font-weight: 700; color: var(--fg); }
+.meta .due.est { font-weight: 500; color: var(--muted); }
+.btn.apply { background: var(--navy); color: var(--navy-ink); padding: 5px 10px; border-radius: 6px; }
+.btn.apply:hover { filter: brightness(1.15); }
+.foot .actions { display: inline-flex; gap: 12px; align-items: center; }
+.tag.ext { background: var(--gold-soft); color: var(--accent); }
+@media (max-width: 760px) { .intro .wrap { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: no-preference) {
   .card { transition: transform .15s ease, box-shadow .15s ease; }
   .card:hover { transform: translateY(-2px); }
@@ -180,10 +214,35 @@ section.cat[hidden] { display: none; }
 <header class="mast">
   <div class="wrap">
     <h1>Faculty Awards Guide</h1>
-    <p class="lede">Internal awards available to Georgia Tech faculty, grouped by what they recognize. Each card shows who is eligible, what a nomination packet needs, who sponsors it, and where it is presented.</p>
+    <p class="lede">Internal awards available to Georgia Tech faculty, grouped by what they recognize. Each card shows the 2026–27 deadline, who is eligible, what a nomination packet needs, and where to apply.</p>
+    <p class="committee">IC Award Committee: Amy Bruckman &amp; Jennifer G. Kim</p>
     <div class="stats" id="stats"></div>
   </div>
 </header>
+
+<section class="intro" aria-label="Getting started">
+  <div class="wrap">
+    <div class="ask">
+      <h2>Who deserves an award?</h2>
+      <p class="ask-lede">Two requests:</p>
+      <ol class="ask-list">
+        <li>Pick an award you would like to win, and ask someone to nominate you.</li>
+        <li>Pick a colleague and offer to nominate them for something they deserve.
+          <ul>
+            <li><strong>Faculty mentors:</strong> please nominate your mentees.</li>
+            <li>A good letter can be used many times. Give it a quick update and tailor it to each award.</li>
+          </ul>
+        </li>
+      </ol>
+      <p class="res"><a href="https://gtvault.sharepoint.com/:f:/s/SchoolofInteractiveComputing2/IgC3mAgHD8hkSrsyy8BLY6pgAda5CaLdFJgXoKu2jgIOyLk?e=B083WM" target="_blank" rel="noopener">Sample award nominations</a>: folder of past nomination packets (GT login required).</p>
+    </div>
+    <div class="timeline">
+      <h2>2026–27 deadlines</h2>
+      <ol class="dl-list" id="dlList"></ol>
+      <p class="dl-note">Select a deadline to see those awards. Dates marked "expected" are not yet announced.</p>
+    </div>
+  </div>
+</section>
 
 <div class="rail" role="search">
   <div class="wrap">
@@ -195,6 +254,7 @@ section.cat[hidden] { display: none; }
       <button class="chip" data-level="all" aria-pressed="true">All levels</button>
       <button class="chip" data-level="institute" aria-pressed="false">Institute-level</button>
       <button class="chip" data-level="unit" aria-pressed="false">College / Unit</button>
+      <button class="chip" data-level="external" aria-pressed="false">Professional society</button>
     </div>
     <label class="sel">Sponsor
       <select id="sponsor"><option value="all">All sponsors</option></select>
@@ -211,7 +271,7 @@ section.cat[hidden] { display: none; }
     <h2 id="sources-h">Sources</h2>
     <p class="sources-lede">Where the awards and recipient names on this page come from. Each card also names its source.</p>
     <ol class="src-list" id="srcList"></ol>
-    <p class="sources-note">Some eligibility windows on the Provost page appear outdated. Confirm current criteria and deadlines on each award's website before nominating. Last compiled November 15, 2026.</p>
+    <p class="sources-note">Some eligibility windows on the Provost page appear outdated. Confirm current criteria and deadlines on each award's website before nominating. Last updated December 17, 2026.</p>
   </div>
 </section>
 
@@ -223,7 +283,8 @@ const CATS = [
   { id: "service", name: "Service, Interdisciplinary & Distinguished Career", color: "#8a3c5f", blurb: "Service to the Institute and profession, cross-disciplinary contributions, and the Institute's highest faculty honor." },
   { id: "outreach", name: "Outreach & Global Engagement", color: "#c7602b", blurb: "Partnerships and academic outreach with K-12 students and teachers, and international engagement." },
   { id: "diversity", name: "Diversity & Inclusion", color: "#4a5fb8", blurb: "Advancing an inclusive campus culture and equity across the Institute." },
-  { id: "library", name: "Library", color: "#6b7280", blurb: "Recognition for Georgia Tech Library faculty and staff." }
+  { id: "library", name: "Library", color: "#6b7280", blurb: "Recognition for Georgia Tech Library faculty and staff." },
+  { id: "acm", name: "ACM Advanced Member Grades", color: "#2f6f6a", blurb: "External recognition from the Association for Computing Machinery, timed to career milestones." }
 ];
 
 const INST = "Institute Faculty & Staff Honors Luncheon";
@@ -232,13 +293,14 @@ const EVPR = "Office of the Executive Vice President for Research";
 const CTL = "Center for Teaching and Learning";
 const COC = "College of Computing";
 const COC_VENUE = "Annual College of Computing Awards Celebration";
-const COC_NOM = "Submit through the College's Qualtrics nomination form (text only, no uploads). State the exact award name, your contact information and the nominee's. Deadline: Friday, February 13, 2026.";
+const COC_NOM = "Submit through the College's Qualtrics nomination form (text only, no uploads). State the exact award name, your contact information and the nominee's. The 2026 cycle closed February 13; the 2027 date is expected in mid-February.";
 const EVPR_NOM = "One nomination per individual per year; no limit per unit. All nominations are vetted and endorsed by the appropriate dean, IRI director or other executive.";
 const INFOREADY = "https://gatech.infoready4.com/#homePage";
 const COC_URL = "https://www.cc.gatech.edu/college-computing-annual-awards-and-honors";
 const COC_NOTE = "Not listed on the current College awards page.";
 const INST_NOTE = "Not presented at the 2026 Honors Luncheon.";
 const INST_URL = "https://specialevents.gatech.edu/faculty-and-staff-honors-awards";
+const ACM_NOM = "The nomination form asks for a description of accomplishments (up to 4,000 characters), educational background, professional background (up to 1,500 characters), supporting letters from 3 endorsers (up to 2,500 characters each) and the candidate's CV.";
 
 const AWARDS = [
   // Research
@@ -336,16 +398,105 @@ const AWARDS = [
 
   // Library
   { cat: "library", name: "Frances Kaiser Award", desc: "A Georgia Tech Library faculty member with significant professional achievement in library and information science that contributes to the Institute.", venue: "Georgia Tech Library Employee Appreciation Event", nom: "Signed letter of support, current vita, and samples of published materials.", sponsor: "Georgia Tech Library", url: "http://library.gatech.edu/about/award_forms/kaiser/", tags: ["Library faculty"] },
+  // ACM advanced member grades (from the IC Award Committee deck)
+  { cat: "acm", level: "external", name: "ACM Senior Member", desc: "ACM's Senior Member grade. Committee guidance: a good fit around the time someone receives tenure.", venue: "ACM (external)", nom: ACM_NOM, sponsor: "ACM", url: "https://awards.acm.org/senior-members/nominations", apply: "https://awards.acm.org/senior-members/nominations", tags: ["Around tenure"] },
+  { cat: "acm", level: "external", name: "ACM Distinguished Member", desc: "ACM's Distinguished Member grade. Committee guidance: a good fit around the time someone is promoted to Full Professor.", venue: "ACM (external)", nom: ACM_NOM, sponsor: "ACM", url: "https://awards.acm.org/distinguished-members/nominations", apply: "https://awards.acm.org/distinguished-members/nominations", tags: ["Around promotion to Full"] },
+  { cat: "acm", level: "external", name: "ACM Fellow", desc: "ACM's highest member grade, recognizing the top members of the computing community.", venue: "ACM (external)", nom: "See ACM's Fellows nomination page for current requirements.", sponsor: "ACM", url: "https://awards.acm.org/fellows/nominations", apply: "https://awards.acm.org/fellows/nominations", tags: ["Career honor"] },
   { cat: "library", name: "Employee of the Quarter", desc: "Honors an employee for living out the mission, vision and expected behaviors of the Library.", venue: "Open Forum quarterly all-staff meeting", nom: "Nomination describing the nominee and how they live out the Library's mission.", sponsor: "Georgia Tech Library", url: "https://forms.library.gatech.edu/node/31", tags: ["Staff"] }
 ];
 
 const byId = Object.fromEntries(CATS.map(c => [c.id, c]));
 
+// 2026–27 deadlines and application links, from the IC Award Committee deck (V1, Dec 2026).
+const IR = id => `https://gatech.infoready4.com/#freeformCompetitionDetail/${id}`;
+const SIGMA_XI = "Georgia Tech Chapter of Sigma Xi";
+const SIGMA_XI_URL = "https://sigmaxi.gatech.edu/georgia-tech-sigma-xi-research-awards/nomination-information/";
+const APPLY = {
+  "Outstanding Achievement in Research Enterprise Enhancement Award": IR(2035747),
+  "Outstanding Achievement in Research Engagement and Outreach Award": IR(2035748),
+  "Outstanding Achievement in Research Innovation Award": IR(2035746),
+  "Outstanding Achievement in Research Program Development Award": IR(2035749),
+  "Outstanding Achievement in Research Program Impact Award": IR(2035744),
+  "Outstanding Doctoral Thesis Advisor Award": IR(2035743),
+  "Sigma Xi Best Faculty Paper Award": SIGMA_XI_URL,
+  "Sigma Xi Sustained Research Award": SIGMA_XI_URL,
+  "Sigma Xi Young Faculty Award": SIGMA_XI_URL,
+  "Class of 1934 Distinguished Professor Award": IR(2059451),
+  "Class of 1934 Outstanding Innovative Use of Education Technology Award": IR(2059454),
+  "Class of 1940 W. Howard Ector Outstanding Teacher Award": IR(2059458),
+  "Class of 1940 W. Roane Beard Outstanding Teacher Award": IR(2059459),
+  "Outstanding Lifetime Learning Award": IR(2059462),
+  "Class of 1934 Outstanding Service Award": IR(2059464),
+  "Class of 1934 Outstanding Interdisciplinary Activities Award": IR(2059457),
+  "CTL/BP Junior Faculty Teaching Excellence Award": IR(2057873),
+  "Geoffrey G. Eichholz Faculty Teaching Award": IR(2057937),
+  "Undergraduate Educator Award": IR(2057908),
+  "Curriculum Innovation Award": IR(2057926),
+  "Innovation and Excellence in Laboratory Instruction Award": IR(2057892),
+  "Innovation in Co-Curricular Education Award": IR(2057903),
+  "Scholarship of Teaching and Learning Award": IR(2057930),
+  "Teaching Excellence Award for Online Teaching": IR(2057933),
+  "Faculty Award for Academic Outreach": IR(2057881),
+  "Outstanding Faculty ANAK Award": "https://theanaksociety.com/anak-award",
+  "Denning Faculty Award for Global Engagement": "https://global.gatech.edu/steven-a-denning-awards/",
+  "Lettie Pate Whitehead Evans Equity Award": "https://gatech.infoready4.com/#competitionDetail/2007110"
+};
+// The undergraduate research mentor card covers two InfoReady calls (junior and senior).
+const APPLY_EXTRA = {
+  "Outstanding Undergraduate Research Mentor Awards": [["Apply (junior)", IR(2059461)], ["Apply (senior)", IR(2059465)]]
+};
+const CTL_2027 = new Set(["CTL/BP Junior Faculty Teaching Excellence Award", "Geoffrey G. Eichholz Faculty Teaching Award", "Undergraduate Educator Award", "Curriculum Innovation Award", "Innovation and Excellence in Laboratory Instruction Award", "Innovation in Co-Curricular Education Award", "Scholarship of Teaching and Learning Award", "Teaching Excellence Award for Online Teaching", "Faculty Award for Academic Outreach"]);
+const EVPR_2027 = new Set(["Outstanding Achievement in Research Enterprise Enhancement Award", "Outstanding Achievement in Research Engagement and Outreach Award", "Outstanding Achievement in Research Innovation Award", "Outstanding Achievement in Research Program Development Award", "Outstanding Achievement in Research Program Impact Award", "Outstanding Doctoral Thesis Advisor Award"]);
+// Deadline groups shown in the timeline. `key` is matched against each award; `date` is ISO when known.
+const DEADLINES = [
+  { key: "evpr", label: "EVPR Institute Research Awards", date: "2027-01-18" },
+  { key: "sigmaxi", label: "Sigma Xi research awards", date: "2027-01-29" },
+  { key: "fhc", label: "Provost Faculty Honors Committee", date: "2027-01-31" },
+  { key: "ctl", label: "Center for Teaching and Learning", date: "2027-02-15" },
+  { key: "coc", label: "College of Computing awards", text: "Mid-Feb 2027", est: true, sortDate: "2027-02-16" },
+  { key: "tba", label: "ANAK, Denning and Lettie Pate Evans awards", text: "TBA", est: true },
+  { key: "acm-senior", label: "ACM Senior Member", annual: "12-03" },
+  { key: "acm-dist", label: "ACM Distinguished Member", annual: "08-01" },
+  { key: "acm-fellow", label: "ACM Fellow", annual: "09-07" }
+];
+const dueKey = a => {
+  if (EVPR_2027.has(a.name)) return "evpr";
+  if (a.sponsor === SIGMA_XI) return "sigmaxi";
+  if (a.sponsor === FHC) return "fhc";
+  if (CTL_2027.has(a.name)) return "ctl";
+  if (a.sponsor === COC && !/^(Dean's Award|The Dean's Access|The Edenfield|The James D. Lester)/.test(a.name)) return "coc";
+  if (["Outstanding Faculty ANAK Award", "Denning Faculty Award for Global Engagement", "Lettie Pate Whitehead Evans Equity Award"].includes(a.name)) return "tba";
+  return { "ACM Senior Member": "acm-senior", "ACM Distinguished Member": "acm-dist", "ACM Fellow": "acm-fellow" }[a.name] || null;
+};
+const NOT_IN_CALL = new Set(["Outstanding Achievement in Early Career Research", "Outstanding Faculty Research Author Award", "Education Partnership Award"]);
+const TODAY = new Date(); TODAY.setHours(0, 0, 0, 0);
+const fmt = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const resolveDate = g => {
+  if (g.date) return new Date(g.date + "T00:00:00");
+  if (g.annual) {
+    const [m, d] = g.annual.split("-").map(Number);
+    let dt = new Date(TODAY.getFullYear(), m - 1, d);
+    if (dt < TODAY) dt = new Date(TODAY.getFullYear() + 1, m - 1, d);
+    return dt;
+  }
+  return null;
+};
+const dueOf = a => {
+  const k = dueKey(a);
+  if (!k) return NOT_IN_CALL.has(a.name) ? { text: "Not in the 2027 call", est: true } : null;
+  const g = DEADLINES.find(x => x.key === k);
+  const dt = resolveDate(g);
+  return { key: k, text: dt ? fmt(dt) + (g.annual ? " (annual)" : "") : (g.text === "TBA" ? "TBA" : g.text + " (expected)"), est: !!g.est };
+};
+const levelOf = a => a.level || (a.venue === INST ? "institute" : "unit");
+const LEVEL_LABEL = { institute: "Institute-level", unit: "College / Unit", external: "Professional society" };
+
 // Where each award entry comes from. Everything not listed below is from the Provost page.
 const SOURCES = {
   provost: { short: "Provost faculty awards page", label: "Office of the Provost – Faculty Awards", url: "https://provost.gatech.edu/faculty-awards" },
   coc: { short: "College of Computing awards page", label: "College of Computing – Annual Awards and Honors", url: COC_URL },
-  fshl: { short: "Faculty & Staff Honors Awards page", label: "Special Events – Faculty and Staff Honors Awards and the 2026 Luncheon program", url: INST_URL }
+  fshl: { short: "Faculty & Staff Honors Awards page", label: "Special Events – Faculty and Staff Honors Awards and the 2026 Luncheon program", url: INST_URL },
+  deck: { short: "IC Award Committee deck", label: "IC Award Committee – GT Faculty Awards Deck (V1, December 2026)", url: "https://gtvault-my.sharepoint.com/:p:/g/personal/jkim693_gatech_edu/IQAi0lvBcBnkRpG5wpc_QewLAU_tC-kkFlwWK2iB_Zy9GVY?e=PsKoWF" }
 };
 const FROM_COC = new Set([
   "Outstanding Mid-Career Faculty Research Award",
@@ -369,16 +520,18 @@ const FROM_FSHL = new Set([
   "Denning Faculty Award for Global Engagement",
   "Lettie Pate Whitehead Evans Equity Award"
 ]);
-const srcOf = a => FROM_COC.has(a.name) ? "coc" : FROM_FSHL.has(a.name) ? "fshl" : "provost";
+const srcOf = a => a.cat === "acm" ? "deck" : FROM_COC.has(a.name) ? "coc" : FROM_FSHL.has(a.name) ? "fshl" : "provost";
 const hasNames = a => (a.winners || []).some(w => /^\d{4} · /.test(w));
 const winnerSrcOf = a => !hasNames(a) ? null : a.sponsor === COC ? "coc" : "fshl";
-const isInst = a => a.venue === INST;
+const isInst = a => levelOf(a) === "institute";
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 // Stats
 const instCount = AWARDS.filter(isInst).length;
+const extCount = AWARDS.filter(a => levelOf(a) === "external").length;
+const applyCount = AWARDS.filter(a => APPLY[a.name] || APPLY_EXTRA[a.name] || a.apply).length;
 document.getElementById("stats").innerHTML =
-  `<span><b>${AWARDS.length}</b>awards</span><span><b>${CATS.length}</b>categories</span><span><b>${instCount}</b>Institute-level</span><span><b>${AWARDS.length - instCount}</b>college &amp; unit</span>`;
+  `<span><b>${AWARDS.length}</b>awards</span><span><b>${instCount}</b>Institute-level</span><span><b>${AWARDS.length - instCount - extCount}</b>college &amp; unit</span><span><b>${extCount}</b>ACM</span><span><b>${applyCount}</b>with direct apply links</span>`;
 
 // Sponsor select
 const sponsors = [...new Set(AWARDS.map(a => a.sponsor))].sort();
@@ -392,16 +545,17 @@ CATS.forEach(c => {
   const n = AWARDS.filter(a => a.cat === c.id).length;
   nav.insertAdjacentHTML("beforeend", `<a href="#${c.id}" style="--c:${c.color}"><span class="dot"></span>${esc(c.name)} <span class="n" style="opacity:.6">${n}</span></a>`);
   const cards = AWARDS.filter(a => a.cat === c.id).map(a => `
-    <article class="card" style="--c:${c.color}" data-cat="${c.id}" data-level="${isInst(a) ? "institute" : "unit"}" data-sponsor="${esc(a.sponsor)}"
+    <article class="card" style="--c:${c.color}" data-cat="${c.id}" data-level="${levelOf(a)}" data-sponsor="${esc(a.sponsor)}" data-due="${dueKey(a) || ""}"
       data-text="${esc((a.name + " " + a.desc + " " + a.sponsor + " " + a.venue + " " + a.tags.join(" ")).toLowerCase())}">
       <div class="body">
         <div class="tags">
-          <span class="tag ${isInst(a) ? "inst" : ""}">${isInst(a) ? "Institute-level" : "College / Unit"}</span>
+          <span class="tag ${isInst(a) ? "inst" : levelOf(a) === "external" ? "ext" : ""}">${LEVEL_LABEL[levelOf(a)]}</span>
           ${a.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}
         </div>
         <h3>${esc(a.name)}</h3>
         <p class="desc">${esc(a.desc)}</p>
         <dl class="meta">
+          ${dueOf(a) ? `<div><dt>Deadline</dt><dd class="due ${dueOf(a).est ? "est" : ""}">${esc(dueOf(a).text)}</dd></div>` : ""}
           <div><dt>Presented at</dt><dd>${esc(a.venue)}</dd></div>
           <div><dt>Nomination</dt><dd>${esc(a.nom)}</dd></div>
           ${a.winners ? `<div><dt>Recent recipients</dt><dd><ul class="winners">${a.winners.map(w => {
@@ -413,7 +567,10 @@ CATS.forEach(c => {
       </div>
       <div class="foot">
         <span class="sponsor">${esc(a.sponsor)}</span>
-        <a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <span class="actions">
+          ${(APPLY_EXTRA[a.name] || ((APPLY[a.name] || a.apply) ? [["Apply", APPLY[a.name] || a.apply]] : [])).map(([t, u]) => `<a class="btn apply" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}
+          ${a.apply && a.apply === a.url ? "" : `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">Details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`}
+        </span>
       </div>
     </article>`).join("");
   main.insertAdjacentHTML("beforeend", `
@@ -441,17 +598,34 @@ document.getElementById("srcList").innerHTML = `
     <p>College awards not on the Provost page, plus current award names, eligibility, the nomination form and deadline, and recent recipients (2020–2025) for ${nCocWinners} College of Computing awards.</p></li>
   <li><span class="src-n">${nFshl}<small>added awards</small></span>
     <a href="${SOURCES.fshl.url}" target="_blank" rel="noopener">${esc(SOURCES.fshl.label)}</a>
-    <p>Institute awards on the current Honors Luncheon list that the Provost page omits, plus 2026 recipients for ${nFshlWinners} Institute-level awards, taken from the April 24, 2026 luncheon program.</p></li>`;
+    <p>Institute awards on the current Honors Luncheon list that the Provost page omits, plus 2026 recipients for ${nFshlWinners} Institute-level awards, taken from the April 24, 2026 luncheon program.</p></li>
+  <li><span class="src-n">${AWARDS.filter(a => srcOf(a) === "deck").length}<small>added awards</small></span>
+    <a href="${SOURCES.deck.url}" target="_blank" rel="noopener">${esc(SOURCES.deck.label)}</a>
+    <p>2026–27 deadlines and direct apply links for ${applyCount} awards, the three ACM member grades, and the committee's nomination guidance (GT login required).</p></li>`;
+
+// Deadline timeline
+const dlList = document.getElementById("dlList");
+const sortKey = x => x.dt ? x.dt.getTime() : x.g.sortDate ? new Date(x.g.sortDate + "T00:00:00").getTime() : 9e15;
+DEADLINES.map(g => ({ g, dt: resolveDate(g), n: AWARDS.filter(a => dueKey(a) === g.key).length }))
+  .sort((x, y) => sortKey(x) - sortKey(y))
+  .forEach(({ g, dt, n }) => {
+    const past = dt && dt < TODAY;
+    const when = dt ? fmt(dt) : g.text;
+    dlList.insertAdjacentHTML("beforeend", `<li class="${g.est ? "est" : ""} ${past ? "past" : ""}"><button type="button" data-due="${g.key}" aria-pressed="false">
+      <span class="dl-date">${esc(when)}</span><span>${esc(g.label)}${g.est && g.text !== "TBA" ? " (expected)" : ""}</span><span class="dl-n">${n} award${n === 1 ? "" : "s"}</span></button></li>`);
+  });
 
 // Filtering
-const state = { q: "", level: "all", sponsor: "all" };
+const state = { q: "", level: "all", sponsor: "all", due: "" };
 function apply() {
   let total = 0;
   document.querySelectorAll("section.cat").forEach(sec => {
     let n = 0;
     sec.querySelectorAll(".card").forEach(card => {
       const ok = (state.level === "all" || card.dataset.level === state.level)
-        && (state.sponsor === "all" || card.dataset.sponsor === state.sponsor)        && (!state.q || card.dataset.text.includes(state.q));
+        && (state.sponsor === "all" || card.dataset.sponsor === state.sponsor)
+        && (!state.due || card.dataset.due === state.due)
+        && (!state.q || card.dataset.text.includes(state.q));
       card.hidden = !ok; if (ok) n++;
     });
     sec.hidden = n === 0; total += n;
@@ -464,7 +638,14 @@ sel.addEventListener("change", e => { state.sponsor = e.target.value; apply(); }
 document.querySelectorAll("#levelChips .chip").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#levelChips .chip").forEach(x => x.setAttribute("aria-pressed", "false"));
   b.setAttribute("aria-pressed", "true"); state.level = b.dataset.level; apply();
-}));apply();
+}));
+dlList.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  const on = b.getAttribute("aria-pressed") !== "true";
+  dlList.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", "false"));
+  b.setAttribute("aria-pressed", String(on)); state.due = on ? b.dataset.due : ""; apply();
+  if (on) document.getElementById("catnav").scrollIntoView({ behavior: "smooth" });
+}));
+apply();
 </script>
 </body>
 </html>
